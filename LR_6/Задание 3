@@ -1,0 +1,4 @@
+text = input("Введите произвольный текст: ") or "Ноутбук"
+step = int(input("Введите шаг: ") or 2)
+
+print(text[::step])

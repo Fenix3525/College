@@ -1,0 +1,10 @@
+text = input("Введите произвольный текст: For today")
+word = input("Введите слово для поиска: F")
+
+count = text.count(word)
+first_index = text.find(word)
+cleaned_text = text.replace(word, "or today")
+
+print(f"Количество встреченных слов: {count}")
+print(f"Индекс первого встреченного слова: {first_index}")
+print(f"Строка без слова: {cleaned_text}")

@@ -1,0 +1,5 @@
+fio = "ривкин РОМАН Александрович"
+
+formatted_fio = fio.title()
+
+print(f"Добро пожаловать {formatted_fio}")

@@ -1,0 +1,7 @@
+text = "Я купил новый телефон"
+
+old_str = "телефон"
+new_str = "ноутбук"
+
+result = text.replace(old_str, new_str)
+print(result)

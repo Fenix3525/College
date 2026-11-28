@@ -1,0 +1,4 @@
+text = input("Введите произвольный текст: ") or "компьютер"
+start, end = map(int, (input("Введите отрезок через пробел: ") or "2 6").split())
+
+print(text[start - 1 : end])
