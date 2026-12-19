@@ -1,0 +1,16 @@
+class Character:
+    def __init__(self, name: str):
+        self.name = name
+
+    def move(self):
+        print(f"{self.name} идет вперед")
+
+
+class Archer(Character):
+    def shoot(self):
+        print(f"{self.name} стреляет из лука")
+
+
+class Knight(Character):
+    def attack_sword(self):
+        print(f"{self.name} бьет мечом")

@@ -1,0 +1,31 @@
+n = int(input("Введите нечётное число n: "))
+matrix = [[0] * n for _ in range(n)]
+
+# Начинаем из центра матрицы
+x = y = n // 2
+num = 1
+matrix[x][y] = num
+
+# Направления движения: вправо, вниз, влево, вверх
+directions = [(0, 1), (1, 0), (0, -1), (-1, 0)]
+dir_idx = 0
+step_length = 1
+
+while num < n * n:
+    # Длина шага увеличивается каждые 2 поворота
+    for _ in range(2):
+        dx, dy = directions[dir_idx]
+        for _ in range(step_length):
+            if num >= n * n:
+                break
+            x += dx
+            y += dy
+            num += 1
+            matrix[x][y] = num
+        dir_idx = (dir_idx + 1) % 4
+    step_length += 1
+
+# Выравниваем ширину столбцов по самому большому числу (n^2)
+width = len(str(n * n))
+for row in matrix:
+    print(" ".join(f"{val:>{width}}" for val in row))

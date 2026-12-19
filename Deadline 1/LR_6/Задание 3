@@ -1,4 +1,8 @@
-text = input("Введите произвольный текст: ") or "Ноутбук"
-step = int(input("Введите шаг: ") or 2)
+text = input("Введите произвольный текст: ")
+word = input("Введите слово для поиска: ")
 
-print(text[::step])
+if word in text:
+    count = text.count(word)
+    print(f"Слово '{word}' есть в тексте. Количество вхождений: {count}")
+else:
+    print(f"Слова '{word}' нет в тексте.")

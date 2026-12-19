@@ -1,0 +1,21 @@
+import string
+
+word_stats = {}
+print("Введите текст (для завершения нажмите Enter на пустой строке):")
+
+while True:
+    line = input()
+    if line == "":
+        break
+        
+    # Приводим к нижнему регистру и удаляем знаки препинания
+    line = line.lower()
+    for p in string.punctuation:
+        line = line.replace(p, "")
+        
+    words = line.split()
+    for word in words:
+        word_stats[word] = word_stats.get(word, 0) + 1
+
+print(f"Статистика слов: {word_stats}")
+

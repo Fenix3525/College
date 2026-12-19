@@ -1,7 +1,18 @@
-text = "Я купил новый телефон"
+# Этап 1: Установка пароля
+while True:
+    password = input("Придумайте пароль: ")
+    confirm = input("Подтвердите пароль: ")
+    
+    if password == confirm:
+        print("Пароль успешно сохранён!\n")
+        break
+    else:
+        print("Пароли не совпадают. Попробуйте снова.\n")
 
-old_str = "телефон"
-new_str = "ноутбук"
+# Этап 2: Авторизация
+login_password = input("Введите пароль для входа: ")
 
-result = text.replace(old_str, new_str)
-print(result)
+if login_password == password:
+    print("Access")
+else:
+    print("Denied")

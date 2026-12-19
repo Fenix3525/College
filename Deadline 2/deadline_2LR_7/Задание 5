@@ -1,0 +1,38 @@
+from typing import Any
+
+
+def format_report(report_title: str, *data: str, **properties: Any) -> None:
+    """
+    Выводит на экран отформатированный отчёт с пунктами данных и свойствами.
+
+    Args:
+        report_title (str): Заголовок отчёта.
+        *data (str): Произвольное количество строк с пунктами отчёта.
+        **properties (Any): Произвольные именованные метаданные отчёта.
+    """
+    print(f"--- Отчет: {report_title} ---")
+    
+    print("Данные:")
+    if data:
+        for item in data:
+            print(f" - {item}")
+    else:
+        print(" - Нет данных")
+
+    print("\nСвойства:")
+    if properties:
+        for key, value in properties.items():
+            print(f" - {key}: {value}")
+    else:
+        print(" - Нет свойств")
+        
+    print("-" * 30)
+
+
+format_report(
+    "Ежедневный отчет",
+    "Продажи выросли на 10%",
+    "Новых клиентов: 5",
+    author="Сидоров А.В.",
+    date="2025-11-04"
+)

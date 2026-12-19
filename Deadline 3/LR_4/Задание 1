@@ -1,0 +1,17 @@
+class SmartLight:
+    def __init__(self, brightness: int = 100, color: str = "white"):
+        self.brightness = brightness
+        self.color = color
+        self.__is_on = False
+
+    def turn_on(self):
+        self.__is_on = True
+
+    def turn_off(self):
+        self.__is_on = False
+
+    def set_color(self, new_color: str):
+        self.color = new_color
+
+    def get_status(self) -> bool:
+        return self.__is_on

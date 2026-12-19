@@ -1,0 +1,11 @@
+text = input("Введите строку: ")
+vowels = "аеёиоуыэюяaeiouyАЕЁИОУЫЭЮЯAEIOUY"
+result = ""
+index = 0
+
+while index < len(text):
+    if text[index] not in vowels:
+        result += text[index]
+    index += 1
+
+print(result)

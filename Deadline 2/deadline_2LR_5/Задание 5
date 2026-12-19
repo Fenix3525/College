@@ -1,0 +1,23 @@
+math_students = {"Alice", "Bob", "Charlie", "David"}
+physics_students = {"Bob", "David", "Eve", "Frank"}
+cs_students = {"Alice", "Charlie", "Eve", "Grace"}
+
+# 1. Посещают все три курса (пересечение)
+all_three = math_students & physics_students & cs_students
+
+# 2. Посещают только один курс
+only_math = math_students - physics_students - cs_students
+only_physics = physics_students - math_students - cs_students
+only_cs = cs_students - math_students - physics_students
+only_one = only_math | only_physics | only_cs
+
+# 3. Посещают математику, но не физику (разность)
+math_not_physics = math_students - physics_students
+
+# 4. Общее количество уникальных студентов (объединение)
+total_unique = len(math_students | physics_students | cs_students)
+
+print(f"Все три курса: {all_three}")
+print(f"Только один курс: {only_one}")
+print(f"Математика но не физика: {math_not_physics}")
+print(f"Всего студентов: {total_unique}")

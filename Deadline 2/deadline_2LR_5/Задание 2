@@ -1,0 +1,20 @@
+students = [
+    ("Анна", 21, 4.5),
+    ("Иван", 19, 4.1),
+    ("Мария", 20, 4.8),
+    ("Петр", 22, 4.2),
+    ("Елена", 18, 4.6)
+]
+
+print("Студенты старше 20 лет:")
+for name, age, gpa in students:
+    if age > 20:
+        print(f"- {name} ({age}), средний балл: {gpa}")
+
+best_student = max(students, key=lambda s: s[2])
+print(f"\nЛучший студент: {best_student[0]}, средний балл: {best_student[2]}")
+
+sorted_students = sorted(students, key=lambda s: s[0])
+print("\nСтуденты, отсортированные по имени:")
+for student in sorted_students:
+    print(student)

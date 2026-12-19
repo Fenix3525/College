@@ -1,0 +1,21 @@
+from typing import Any
+
+
+def build_user_profile(user_id: int, **kwargs: Any) -> dict[str, Any]:
+    """
+    Формирует словарь с профилем пользователя на основе ID и дополнительных данных.
+
+    Args:
+        user_id (int): Уникальный идентификатор пользователя.
+        **kwargs (Any): Произвольные именованные аргументы с информацией о пользователе.
+
+    Returns:
+        dict[str, Any]: Словарь, объединяющий user_id и переданные данные.
+    """
+    profile: dict[str, Any] = {"user_id": user_id}
+    profile.update(kwargs)
+    return profile
+
+
+profile = build_user_profile(101, name="Анна", status="online", email="anna@example.com")
+print(profile)

@@ -1,0 +1,21 @@
+class CreditCard:
+    def __init__(self, owner_name: str, number: str, cvc: str, pin: str, balance: float = 0.0):
+        self.owner_name = owner_name
+        self._balance = balance
+        self.__number = number
+        self.__cvc = cvc
+        self.__pin = pin
+
+    def __check_pin(self, pin: str) -> bool:
+        return self.__pin == pin
+
+    def pay(self, amount: float, pin: str) -> bool:
+        if not self.__check_pin(pin):
+            print("Ошибка: неверный PIN-код")
+            return False
+        if amount <= 0 or amount > self._balance:
+            print("Ошибка: недостаточно средств или некорректная сумма")
+            return False
+        self._balance -= amount
+        print(f"Оплата {amount} прошла успешно. Остаток: {self._balance}")
+        return True

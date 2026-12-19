@@ -1,0 +1,16 @@
+temps_c = [15, 18, 12, 20, 16, 14, 19, 17, 13, 21, 15, 16, 18, 20]
+
+max_temp = max(temps_c)
+min_temp = min(temps_c)
+avg_temp = sum(temps_c) / len(temps_c)
+above_avg_days = sum(1 for t in temps_c if t > avg_temp)
+sorted_temps = sorted(temps_c)
+temps_f = [round(c * 9 / 5 + 32, 1) for c in temps_c]
+
+print(f"Температуры: {temps_c}")
+print(f"Максимальная: {max_temp}°C")
+print(f"Минимальная: {min_temp}°C")
+print(f"Средняя: {avg_temp:.1f}°C")
+print(f"Дней выше средней: {above_avg_days}")
+print(f"Отсортированные температуры: {sorted_temps}")
+print(f"В Фаренгейтах: {temps_f}")

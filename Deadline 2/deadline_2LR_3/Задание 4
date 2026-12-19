@@ -1,0 +1,34 @@
+products = {
+    "Ноутбук": {"price": 50000, "sold": 15},
+    "Мышь": {"price": 1000, "sold": 45},
+    "Клавиатура": {"price": 2500, "sold": 30},
+    "Монитор": {"price": 30000, "sold": 8}
+}
+
+most_sold_item = ""
+max_sold = -1
+
+total_revenue = 0
+
+best_revenue_item = ""
+max_revenue = -1
+
+for name, info in products.items():
+    # 1. Ищем самый продаваемый товар
+    if info["sold"] > max_sold:
+        max_sold = info["sold"]
+        most_sold_item = name
+        
+    # 2. Считаем выручку текущего товара и общую выручку
+    item_revenue = info["price"] * info["sold"]
+    total_revenue += item_revenue
+    
+    # 3. Ищем товар с наибольшей выручкой
+    if item_revenue > max_revenue:
+        max_revenue = item_revenue
+        best_revenue_item = name
+
+print(f"Самый продаваемый товар: {most_sold_item} ({max_sold} шт.)")
+print(f"Общая выручка магазина: {total_revenue} руб.")
+print(f"Товар с наибольшей выручкой: {best_revenue_item} ({max_revenue} руб.)")
+

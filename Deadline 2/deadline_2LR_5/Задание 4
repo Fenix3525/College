@@ -1,0 +1,14 @@
+text = input("Введите текст: ").lower()
+
+# Убираем базовые знаки препинания при необходимости
+for ch in ".,!?;:()\"'":
+    text = text.replace(ch, "")
+
+unique_words = set(text.split())
+long_words = {word for word in unique_words if len(word) > 5}
+keywords = {"python", "programming"}
+has_keywords = not unique_words.isdisjoint(keywords)
+
+print(f"\nУникальные слова: {len(unique_words)}")
+print(f"Длинные слова: {long_words}")
+print(f"Найдены ключевые слова: {has_keywords}")
